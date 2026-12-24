@@ -16,6 +16,7 @@ import {
 } from "@/types/salon";
 import { createDemoSeedData, LocalDatabase } from "./seed-data";
 import { getSupabaseAdminClient, isSupabaseConfigured } from "../supabase/server";
+import { getMongoDb, isMongoConfigured } from "../mongodb/server";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const LOCAL_DB_PATH = path.join(DATA_DIR, "local-db.json");
@@ -65,6 +66,13 @@ export function addMinutesToTime(timeStr: string, minutes: number): string {
 // BUSINESS SETTINGS
 // ============================================================================
 export async function getBusinessSettings(): Promise<BusinessSettings> {
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const doc = await mongo
+      .collection<BusinessSettings>("business_settings")
+      .findOne({ id: "default" }, { projection: { _id: 0 } });
+    if (doc) return doc;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { data, error } = await sb
@@ -81,6 +89,15 @@ export async function updateBusinessSettings(
   updates: Partial<BusinessSettings>
 ): Promise<BusinessSettings> {
   const now = new Date().toISOString();
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const current = await getBusinessSettings();
+    const merged: BusinessSettings = { ...current, ...updates, id: "default", updated_at: now };
+    await mongo
+      .collection<BusinessSettings>("business_settings")
+      .updateOne({ id: "default" }, { $set: merged }, { upsert: true });
+    return merged;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const current = await getBusinessSettings();
@@ -103,6 +120,15 @@ export async function updateBusinessSettings(
 // CATEGORIES & SERVICES
 // ============================================================================
 export async function getCategories(includeInactive = false): Promise<ServiceCategory[]> {
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const filter = includeInactive ? {} : { is_active: true };
+    return mongo
+      .collection<ServiceCategory>("service_categories")
+      .find(filter, { projection: { _id: 0 } })
+      .sort({ sort_order: 1 })
+      .toArray();
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     let query = sb.from("service_categories").select("*").order("sort_order", { ascending: true });
@@ -128,6 +154,14 @@ export async function upsertCategory(
     created_at: now,
     updated_at: now,
   };
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const col = mongo.collection<ServiceCategory>("service_categories");
+    const existing = await col.findOne({ id }, { projection: { _id: 0, created_at: 1 } });
+    if (existing?.created_at) record.created_at = existing.created_at;
+    await col.updateOne({ id }, { $set: record }, { upsert: true });
+    return record;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { data, error } = await sb.from("service_categories").upsert(record).select().single();
@@ -147,6 +181,15 @@ export async function upsertCategory(
 }
 
 export async function deleteCategory(id: string): Promise<void> {
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const count = await mongo.collection("services").countDocuments({ category_id: id }, { limit: 1 });
+    if (count > 0) {
+      throw new Error("Cannot delete category with existing services. Reassign or delete services first.");
+    }
+    await mongo.collection("service_categories").deleteOne({ id });
+    return;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { error } = await sb.from("service_categories").delete().eq("id", id);
@@ -163,6 +206,15 @@ export async function deleteCategory(id: string): Promise<void> {
 }
 
 export async function getServices(includeInactive = false): Promise<Service[]> {
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const filter = includeInactive ? {} : { is_active: true };
+    return mongo
+      .collection<Service>("services")
+      .find(filter, { projection: { _id: 0 } })
+      .sort({ created_at: 1 })
+      .toArray();
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     let query = sb.from("services").select("*").order("created_at", { ascending: true });
@@ -186,6 +238,14 @@ export async function upsertService(
     created_at: now,
     updated_at: now,
   };
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const col = mongo.collection<Service>("services");
+    const existing = await col.findOne({ id }, { projection: { _id: 0, created_at: 1 } });
+    if (existing?.created_at) record.created_at = existing.created_at;
+    await col.updateOne({ id }, { $set: record }, { upsert: true });
+    return record;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { data, error } = await sb.from("services").upsert(record).select().single();
@@ -205,6 +265,11 @@ export async function upsertService(
 }
 
 export async function deleteService(id: string): Promise<void> {
+  const mongo = await getMongoDb();
+  if (mongo) {
+    await mongo.collection("services").deleteOne({ id });
+    return;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { error } = await sb.from("services").delete().eq("id", id);
@@ -220,6 +285,15 @@ export async function deleteService(id: string): Promise<void> {
 // STAFF
 // ============================================================================
 export async function getStaff(includeInactive = false): Promise<StaffMember[]> {
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const filter = includeInactive ? {} : { is_active: true };
+    return mongo
+      .collection<StaffMember>("staff")
+      .find(filter, { projection: { _id: 0 } })
+      .sort({ created_at: 1 })
+      .toArray();
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     let query = sb.from("staff").select("*").order("created_at", { ascending: true });
@@ -242,6 +316,14 @@ export async function upsertStaff(
     created_at: now,
     updated_at: now,
   };
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const col = mongo.collection<StaffMember>("staff");
+    const existing = await col.findOne({ id }, { projection: { _id: 0, created_at: 1 } });
+    if (existing?.created_at) record.created_at = existing.created_at;
+    await col.updateOne({ id }, { $set: record }, { upsert: true });
+    return record;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { data, error } = await sb.from("staff").upsert(record).select().single();
@@ -261,6 +343,11 @@ export async function upsertStaff(
 }
 
 export async function deleteStaff(id: string): Promise<void> {
+  const mongo = await getMongoDb();
+  if (mongo) {
+    await mongo.collection("staff").deleteOne({ id });
+    return;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { error } = await sb.from("staff").delete().eq("id", id);
@@ -276,6 +363,16 @@ export async function deleteStaff(id: string): Promise<void> {
 // OFFERS & GALLERY
 // ============================================================================
 export async function getOffers(includeInactive = false): Promise<Offer[]> {
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const today = new Date().toISOString().slice(0, 10);
+    const filter = includeInactive ? {} : { is_active: true, expires_at: { $gte: today } };
+    return mongo
+      .collection<Offer>("offers")
+      .find(filter, { projection: { _id: 0 } })
+      .sort({ created_at: -1 })
+      .toArray();
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     let query = sb.from("offers").select("*").order("created_at", { ascending: false });
@@ -296,6 +393,14 @@ export async function upsertOffer(
   const now = new Date().toISOString();
   const id = input.id || `off-${crypto.randomUUID().slice(0, 8)}`;
   const record: Offer = { ...input, id, created_at: now, updated_at: now };
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const col = mongo.collection<Offer>("offers");
+    const existing = await col.findOne({ id }, { projection: { _id: 0, created_at: 1 } });
+    if (existing?.created_at) record.created_at = existing.created_at;
+    await col.updateOne({ id }, { $set: record }, { upsert: true });
+    return record;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { data, error } = await sb.from("offers").upsert(record).select().single();
@@ -315,6 +420,11 @@ export async function upsertOffer(
 }
 
 export async function deleteOffer(id: string): Promise<void> {
+  const mongo = await getMongoDb();
+  if (mongo) {
+    await mongo.collection("offers").deleteOne({ id });
+    return;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { error } = await sb.from("offers").delete().eq("id", id);
@@ -327,6 +437,15 @@ export async function deleteOffer(id: string): Promise<void> {
 }
 
 export async function getGalleryImages(includeInactive = false): Promise<GalleryImage[]> {
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const filter = includeInactive ? {} : { is_active: true };
+    return mongo
+      .collection<GalleryImage>("gallery_images")
+      .find(filter, { projection: { _id: 0 } })
+      .sort({ sort_order: 1 })
+      .toArray();
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     let query = sb.from("gallery_images").select("*").order("sort_order", { ascending: true });
@@ -346,6 +465,14 @@ export async function upsertGalleryImage(
   const now = new Date().toISOString();
   const id = input.id || `gal-${crypto.randomUUID().slice(0, 8)}`;
   const record: GalleryImage = { ...input, id, created_at: now };
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const col = mongo.collection<GalleryImage>("gallery_images");
+    const existing = await col.findOne({ id }, { projection: { _id: 0, created_at: 1 } });
+    if (existing?.created_at) record.created_at = existing.created_at;
+    await col.updateOne({ id }, { $set: record }, { upsert: true });
+    return record;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { data, error } = await sb.from("gallery_images").upsert(record).select().single();
@@ -365,6 +492,11 @@ export async function upsertGalleryImage(
 }
 
 export async function deleteGalleryImage(id: string): Promise<void> {
+  const mongo = await getMongoDb();
+  if (mongo) {
+    await mongo.collection("gallery_images").deleteOne({ id });
+    return;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { error } = await sb.from("gallery_images").delete().eq("id", id);
@@ -380,6 +512,14 @@ export async function deleteGalleryImage(id: string): Promise<void> {
 // APPOINTMENTS & CUSTOMERS
 // ============================================================================
 export async function getAppointments(): Promise<Appointment[]> {
+  const mongo = await getMongoDb();
+  if (mongo) {
+    return mongo
+      .collection<Appointment>("appointments")
+      .find({}, { projection: { _id: 0 } })
+      .sort({ appointment_date: -1, start_time: 1 })
+      .toArray();
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { data, error } = await sb
@@ -401,6 +541,34 @@ export async function findOrCreateCustomer(input: {
 }): Promise<Customer> {
   const normalizedPhone = input.phone.replace(/\s+/g, "");
   const now = new Date().toISOString();
+  const mongo = await getMongoDb();
+
+  if (mongo) {
+    const col = mongo.collection<Customer>("customers");
+    const existing = await col.findOne({ phone: normalizedPhone }, { projection: { _id: 0 } });
+    if (existing) {
+      const updated: Customer = {
+        ...existing,
+        full_name: input.full_name,
+        email: input.email || existing.email,
+        updated_at: now,
+      };
+      await col.updateOne({ id: existing.id }, { $set: updated });
+      return updated;
+    }
+    const customer: Customer = {
+      id: `cus-${crypto.randomUUID().slice(0, 8)}`,
+      full_name: input.full_name,
+      phone: normalizedPhone,
+      email: input.email || null,
+      notes: null,
+      created_at: now,
+      updated_at: now,
+    };
+    await col.insertOne({ ...customer });
+    return customer;
+  }
+
   const sb = getSupabaseAdminClient();
 
   if (sb) {
@@ -460,6 +628,11 @@ export async function createAppointmentRecord(
     created_at: now,
     updated_at: now,
   };
+  const mongo = await getMongoDb();
+  if (mongo) {
+    await mongo.collection<Appointment>("appointments").insertOne({ ...record });
+    return record;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { data, error } = await sb.from("appointments").insert(record).select().single();
@@ -477,6 +650,18 @@ export async function updateAppointmentStatus(
   status: AppointmentStatus
 ): Promise<Appointment> {
   const now = new Date().toISOString();
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const updated = await mongo
+      .collection<Appointment>("appointments")
+      .findOneAndUpdate(
+        { id },
+        { $set: { status, updated_at: now } },
+        { returnDocument: "after", projection: { _id: 0 } }
+      );
+    if (!updated) throw new Error("Appointment not found");
+    return updated;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { data, error } = await sb
@@ -508,6 +693,18 @@ export async function rescheduleAppointmentRecord(
   }
 ): Promise<Appointment> {
   const now = new Date().toISOString();
+  const mongo = await getMongoDb();
+  if (mongo) {
+    const updated = await mongo
+      .collection<Appointment>("appointments")
+      .findOneAndUpdate(
+        { id },
+        { $set: { ...updates, updated_at: now } },
+        { returnDocument: "after", projection: { _id: 0 } }
+      );
+    if (!updated) throw new Error("Appointment not found");
+    return updated;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { data, error } = await sb
@@ -536,11 +733,17 @@ export async function getCustomersWithStats(): Promise<
     }
   >
 > {
+  const mongo = await getMongoDb();
   const sb = getSupabaseAdminClient();
   let customers: Customer[] = [];
   let appointments: Appointment[] = [];
 
-  if (sb) {
+  if (mongo) {
+    [customers, appointments] = await Promise.all([
+      mongo.collection<Customer>("customers").find({}, { projection: { _id: 0 } }).sort({ created_at: -1 }).toArray(),
+      mongo.collection<Appointment>("appointments").find({}, { projection: { _id: 0 } }).toArray(),
+    ]);
+  } else if (sb) {
     const [cRes, aRes] = await Promise.all([
       sb.from("customers").select("*").order("created_at", { ascending: false }),
       sb.from("appointments").select("*"),
@@ -583,6 +786,11 @@ export async function createContactMessage(
     is_read: false,
     created_at: new Date().toISOString(),
   };
+  const mongo = await getMongoDb();
+  if (mongo) {
+    await mongo.collection<ContactMessage>("contact_messages").insertOne({ ...record });
+    return record;
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { data, error } = await sb.from("contact_messages").insert(record).select().single();
@@ -596,6 +804,14 @@ export async function createContactMessage(
 }
 
 export async function getContactMessages(): Promise<ContactMessage[]> {
+  const mongo = await getMongoDb();
+  if (mongo) {
+    return mongo
+      .collection<ContactMessage>("contact_messages")
+      .find({}, { projection: { _id: 0 } })
+      .sort({ created_at: -1 })
+      .toArray();
+  }
   const sb = getSupabaseAdminClient();
   if (sb) {
     const { data, error } = await sb
@@ -697,7 +913,7 @@ export async function getDashboardAnalytics(): Promise<DashboardAnalytics> {
 }
 
 export async function resetLocalDemoDatabase(): Promise<void> {
-  if (isSupabaseConfigured()) {
+  if (isMongoConfigured() || isSupabaseConfigured()) {
     throw new Error("Reset is only available in local development mode.");
   }
   const seed = createDemoSeedData();

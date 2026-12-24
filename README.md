@@ -106,3 +106,4 @@ All seeded items are clearly marked sample content. Before launching to real cus
 - Actual service menu, prices, and durations
 - Real staff profiles, photos, and working hours
 - Real salon interior and portfolio photographs
+# apna-salon

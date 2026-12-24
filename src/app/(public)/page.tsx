@@ -26,9 +26,9 @@ import { DAY_LABELS } from "@/config/salon.config";
 export const dynamic = "force-dynamic";
 
 export const metadata = buildPageMetadata({
-  title: "Apna Salon | Men's Grooming Lounge",
+  title: "Apna Salon Nallasopara | Best Men's Hair Salon & Grooming in Vasai-Virar",
   description:
-    "Sharp Fades. Cold Steel. Pure Craft. Explore services, detect your face cut for tailored hairstyle recommendations, and book your chair online.",
+    "Best men's hair salon in Nallasopara, Vasai-Virar. Book precision skin fades, haircuts from ₹350, beard sculpting, hot-towel shaves, and charcoal facials online.",
   path: "/",
 });
 
@@ -205,9 +205,14 @@ export default async function HomePage() {
             <div className="border border-[#1E293B] bg-[#0F172A] p-5 space-y-3.5 text-sm transition hover:border-[#3B82F6]/60">
               <div className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 text-[#3B82F6] shrink-0 mt-1" />
-                <span className="text-[#CBD5E1]">
-                  {settings.address_line}, {settings.locality}, {settings.city}
-                </span>
+                <div>
+                  <span className="text-[#CBD5E1] block">
+                    {settings.address_line}, {settings.locality}, {settings.city}
+                  </span>
+                  <span className="text-[11px] text-[#60A5FA]">
+                    Serving Nallasopara East &amp; West · Vasai · Virar
+                  </span>
+                </div>
               </div>
               <div className="flex items-center gap-3">
                 <Phone className="h-4 w-4 text-[#3B82F6]" />

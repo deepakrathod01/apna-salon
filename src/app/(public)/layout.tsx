@@ -1,5 +1,5 @@
 import React from "react";
-import { getBusinessSettings } from "@/lib/db/repository";
+import { getBusinessSettings, getServices } from "@/lib/db/repository";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MobileQuickBar } from "@/components/layout/MobileQuickBar";
@@ -13,8 +13,11 @@ export default async function PublicLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const settings = await getBusinessSettings();
-  const jsonLd = buildBeautySalonJsonLd(settings);
+  const [settings, services] = await Promise.all([
+    getBusinessSettings(),
+    getServices(false),
+  ]);
+  const jsonLd = buildBeautySalonJsonLd(settings, services);
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#05070B] text-white">

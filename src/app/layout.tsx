@@ -5,11 +5,11 @@ import { getBaseUrl } from "@/lib/seo/metadata";
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: {
-    default: "Apna Salon | Hair, Skin Care & Bridal Studio",
-    template: "%s | Apna Salon",
+    default: "Apna Salon Nallasopara | Men's Hair Salon & Grooming in Vasai-Virar",
+    template: "%s | Apna Salon Nallasopara",
   },
   description:
-    "Your Style. Your Story. Your Salon. Experience bespoke haircuts, dimensional colour, botanical skin rituals, and bridal artistry at Apna Salon.",
+    "Best men's hair salon in Nallasopara, Vasai-Virar. Precision skin fades, haircuts, beard sculpting, hot-towel shaves, and men's skincare.",
   icons: {
     icon: "/brand/favicon.svg",
     apple: "/brand/monogram.svg",

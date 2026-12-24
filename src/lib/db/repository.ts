@@ -18,27 +18,40 @@ import { createDemoSeedData, LocalDatabase } from "./seed-data";
 import { getSupabaseAdminClient, isSupabaseConfigured } from "../supabase/server";
 import { getMongoDb, isMongoConfigured } from "../mongodb/server";
 
-const DATA_DIR = path.join(process.cwd(), "data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join("/tmp", "apna-salon-data")
+  : path.join(process.cwd(), "data");
 const LOCAL_DB_PATH = path.join(DATA_DIR, "local-db.json");
+let memoryFallbackDb: LocalDatabase | null = null;
 
 function ensureLocalDb(): LocalDatabase {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  if (memoryFallbackDb) return memoryFallbackDb;
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    if (!fs.existsSync(LOCAL_DB_PATH)) {
+      const seed = createDemoSeedData();
+      fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(seed, null, 2), "utf-8");
+      return seed;
+    }
+    const raw = fs.readFileSync(LOCAL_DB_PATH, "utf-8");
+    return JSON.parse(raw) as LocalDatabase;
+  } catch {
+    memoryFallbackDb = createDemoSeedData();
+    return memoryFallbackDb;
   }
-  if (!fs.existsSync(LOCAL_DB_PATH)) {
-    const seed = createDemoSeedData();
-    fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(seed, null, 2), "utf-8");
-    return seed;
-  }
-  const raw = fs.readFileSync(LOCAL_DB_PATH, "utf-8");
-  return JSON.parse(raw) as LocalDatabase;
 }
 
 function saveLocalDb(db: LocalDatabase): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(db, null, 2), "utf-8");
+  } catch {
+    memoryFallbackDb = db;
   }
-  fs.writeFileSync(LOCAL_DB_PATH, JSON.stringify(db, null, 2), "utf-8");
 }
 
 export function slugify(text: string): string {

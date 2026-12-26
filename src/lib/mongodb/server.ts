@@ -36,7 +36,7 @@ async function ensureMongoSeeded(db: Db): Promise<void> {
         .countDocuments({ id: "default" }, { limit: 1 });
 
       if (existingSettings > 0) {
-        const [hasLegacySeed, hasLegacyImages, hasLegacyStaff, hasLegacyHours] = await Promise.all([
+        const [hasLegacySeed, hasLegacyImages, hasLegacyStaff, hasLegacyHours, hasLegacyPhone] = await Promise.all([
           db.collection("services").countDocuments({ id: "srv-precision-cut" }, { limit: 1 }),
           db
             .collection("services")
@@ -45,8 +45,11 @@ async function ensureMongoSeeded(db: Db): Promise<void> {
           db
             .collection("business_settings")
             .countDocuments({ id: "default", "weekly_hours.monday.close": { $ne: "23:00" } }, { limit: 1 }),
+          db
+            .collection("business_settings")
+            .countDocuments({ id: "default", whatsapp_number: { $ne: "917317464158" } }, { limit: 1 }),
         ]);
-        if (hasLegacySeed > 0 || hasLegacyImages > 0 || hasLegacyStaff > 0 || hasLegacyHours > 0) {
+        if (hasLegacySeed > 0 || hasLegacyImages > 0 || hasLegacyStaff > 0 || hasLegacyHours > 0 || hasLegacyPhone > 0) {
           const fresh = createDemoSeedData();
           await db.collection("service_categories").deleteMany({});
           await db.collection("service_categories").insertMany(fresh.categories.map((c) => ({ ...c })));

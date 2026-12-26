@@ -366,6 +366,7 @@ export function HairstyleTryOnStudio() {
               alt="Upload or capture selfie for face-cut detection"
               fill
               loading="eager"
+              sizes="(max-width: 1024px) 100vw, 45vw"
               className="object-cover opacity-50"
             />
           )}
@@ -497,6 +498,7 @@ export function HairstyleTryOnStudio() {
                     alt={cut.name}
                     fill
                     loading="eager"
+                    sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-cover"
                   />
                   <span className="absolute top-2 left-2 bg-emerald-600 text-white px-2 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">
@@ -536,6 +538,7 @@ export function HairstyleTryOnStudio() {
                     alt={cut.name}
                     fill
                     loading="eager"
+                    sizes="80px"
                     className="object-cover opacity-70"
                   />
                 </div>

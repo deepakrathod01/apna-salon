@@ -182,6 +182,7 @@ export function GalleryShowcase({ images }: { images: GalleryImage[] }) {
                   src={activeItem.image_url}
                   alt={activeItem.title}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 896px"
                   className="object-contain"
                 />
               </div>

@@ -3,6 +3,15 @@
 import React, { useState } from "react";
 import { CheckCircle2, Send } from "lucide-react";
 
+const QUICK_SUBJECTS = [
+  "Haircut / Fade Query",
+  "Beard / Shave Query",
+  "Hair Spa / Facial",
+  "Groom / Group Booking",
+  "Reschedule / Timing",
+  "Other",
+];
+
 export function ContactForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -104,7 +113,7 @@ export function ContactForm() {
         </div>
         <div>
           <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#94A3B8] mb-1.5">
-            Phone Number *
+            WhatsApp / Phone Number *
           </label>
           <input
             type="tel"
@@ -133,12 +142,31 @@ export function ContactForm() {
           <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#94A3B8] mb-1.5">
             Subject *
           </label>
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {QUICK_SUBJECTS.map((item) => {
+              const active = subject === item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  onClick={() => setSubject(item === "Other" ? "" : item)}
+                  className={`px-2.5 py-1 text-[11px] font-medium border transition ${
+                    active
+                      ? "border-[#3B82F6] bg-[#2563EB] text-white"
+                      : "border-[#1E293B] bg-[#05070B] text-[#94A3B8] hover:border-[#3B82F6] hover:text-white"
+                  }`}
+                >
+                  {item}
+                </button>
+              );
+            })}
+          </div>
           <input
             type="text"
             required
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            placeholder="Groom package, group booking..."
+            placeholder="Pick a quick subject above or type your own..."
             className="w-full border border-[#1E293B] bg-[#05070B] text-white px-4 py-3 text-sm focus:border-[#3B82F6] focus:outline-none"
           />
         </div>

@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/MotionReveal";
 import { Tilt3DCard } from "@/components/ui/Tilt3DCard";
 import { ServicesDirectory } from "@/components/public/ServicesDirectory";
-import { HairstyleTryOnStudio } from "@/components/public/HairstyleTryOnStudio";
+import { StyleAndSalonStudio } from "@/components/public/StyleAndSalonStudio";
 import { GalleryShowcase } from "@/components/public/GalleryShowcase";
 import { BookingWizard } from "@/components/booking/BookingWizard";
 import { ContactForm } from "@/components/public/ContactForm";
@@ -74,7 +74,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. FACE-CUT DETECTOR & STYLE RECOMMENDATIONS (#try-on) */}
+      {/* 3. INTERACTIVE STYLE & SALON STUDIO (#try-on) */}
       <section
         id="try-on"
         className="scroll-mt-16 bg-gradient-to-b from-[#0B1120] to-[#05070B] py-8 lg:py-10 border-y border-[#1E293B]"
@@ -83,19 +83,23 @@ export default async function HomePage() {
           <MotionClipReveal>
             <div className="max-w-2xl mb-5 space-y-1">
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#60A5FA]">
-                Face-Cut Analyzer
+                Style &amp; Chair Studio
               </p>
               <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl text-white">
-                <SplitTextHeadline text="Find What Suits Your Face" />
+                <SplitTextHeadline text="Pick Your Cut, Meet Your Barber" />
               </h2>
               <p className="text-sm text-[#94A3B8]">
-                Take a selfie or upload a photo. We detect your face cut and show
-                which styles elevate your jawline—and which to skip.
+                Explore real cuts, beard styles, and barber specs—then check live chair
+                times with Abdullah Shaikh or Aazad Shaikh in one tap.
               </p>
             </div>
           </MotionClipReveal>
 
-          <HairstyleTryOnStudio />
+          <StyleAndSalonStudio
+            services={services}
+            staff={staff}
+            settings={settings}
+          />
         </div>
       </section>
 

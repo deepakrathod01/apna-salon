@@ -2,7 +2,7 @@ import { DayOfWeekKey } from "@/types/salon";
 
 export const SALON_NAV_LINKS = [
   { label: "Services", href: "/#services" },
-  { label: "Face Finder", href: "/#try-on" },
+  { label: "Style Studio", href: "/#try-on" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Book", href: "/#book" },
   { label: "Contact", href: "/#contact" },

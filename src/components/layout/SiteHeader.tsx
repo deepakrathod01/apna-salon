@@ -25,7 +25,7 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
       return;
     }
 
-    const ids = ["services", "try-on", "gallery", "book", "contact"];
+    const ids = ["services", "gallery", "book", "contact"];
     let rafId = 0;
 
     const updateActive = () => {

@@ -32,9 +32,9 @@ test.describe("Apna Salon 3D One-Page Men's Grooming Lounge E2E", () => {
 
     // Verify minimal one-page sections are present
     await expect(page.locator("#services")).toBeVisible();
-    await expect(page.locator("#try-on")).toBeVisible();
     await expect(page.locator("#gallery")).toBeVisible();
     await expect(page.locator("#book")).toBeVisible();
+    await expect(page.locator("#book").getByText(/Pick a Style Look/i)).toBeVisible();
     await expect(page.locator("#contact")).toBeVisible();
 
     // Verify every rendered <img> loaded cleanly with naturalWidth > 0

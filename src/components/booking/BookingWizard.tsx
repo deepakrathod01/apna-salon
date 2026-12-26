@@ -21,6 +21,17 @@ import {
 } from "@/types/salon";
 import { TimeSlotOption } from "@/lib/booking/slots";
 
+const QUICK_STYLE_LOOKS = [
+  { id: "mid-skin-fade", name: "Mid Skin Fade", image: "/images/10-fade-mid-skin.jpg", serviceId: "srv-haircut", price: 120 },
+  { id: "low-taper-fade", name: "Low Taper Fade", image: "/images/11-fade-low-taper.jpg", serviceId: "srv-haircut", price: 120 },
+  { id: "french-crop", name: "French Crop", image: "/images/12-cut-french-crop.jpg", serviceId: "srv-haircut", price: 120 },
+  { id: "executive-sidepart", name: "Side Part", image: "/images/13-cut-executive-sidepart.jpg", serviceId: "srv-hair-wash-cut", price: 150 },
+  { id: "curly-drop-fade", name: "Curly Drop Fade", image: "/images/14-cut-curly-drop-fade.jpg", serviceId: "srv-haircut", price: 120 },
+  { id: "modern-pompadour", name: "Pompadour", image: "/images/15-cut-modern-pompadour.jpg", serviceId: "srv-hair-wash-cut", price: 150 },
+  { id: "boxed-beard", name: "Fade + Beard", image: "/images/26-beard-boxed-portrait.jpg", serviceId: "srv-haircut-beard", price: 170 },
+  { id: "stubble-fade", name: "Stubble Fade", image: "/images/27-beard-stubble-fade.jpg", serviceId: "srv-beard", price: 70 },
+];
+
 interface BookingWizardProps {
   categories: ServiceCategory[];
   services: Service[];
@@ -280,6 +291,49 @@ export function BookingWizard({
               <p className="text-xs text-[#94A3B8]">
                 Quick-pick a service below or browse by category.
               </p>
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#60A5FA]">
+                Pick a Style Look
+              </p>
+              <div className="flex gap-2 overflow-x-auto pb-1">
+                {QUICK_STYLE_LOOKS.map((look) => {
+                  const matched =
+                    services.find((s) => s.id === look.serviceId) || services[0];
+                  return (
+                    <button
+                      key={look.id}
+                      type="button"
+                      onClick={() => {
+                        if (matched) {
+                          setSelectedCategoryId(matched.category_id);
+                          setSelectedServiceId(matched.id);
+                          setSelectedTime("");
+                          setStep(3);
+                        }
+                      }}
+                      className="shrink-0 w-24 text-left border border-[#1E293B] bg-[#0F172A] hover:border-[#3B82F6] transition overflow-hidden"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={look.image}
+                        alt={look.name}
+                        className="h-24 w-full object-cover object-top"
+                      />
+                      <div className="p-1.5">
+                        <p className="text-[10px] font-semibold text-white truncate">
+                          {look.name}
+                        </p>
+                        <p className="text-[10px] text-[#60A5FA]">
+                          {settings.currency_symbol}
+                          {matched?.price ?? look.price}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="space-y-2">

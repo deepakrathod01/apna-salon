@@ -17,7 +17,6 @@ import {
 } from "@/components/ui/MotionReveal";
 import { Tilt3DCard } from "@/components/ui/Tilt3DCard";
 import { ServicesDirectory } from "@/components/public/ServicesDirectory";
-import { StyleAndSalonStudio } from "@/components/public/StyleAndSalonStudio";
 import { GalleryShowcase } from "@/components/public/GalleryShowcase";
 import { BookingWizard } from "@/components/booking/BookingWizard";
 import { ContactForm } from "@/components/public/ContactForm";
@@ -75,36 +74,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. INTERACTIVE STYLE & SALON STUDIO (#try-on) */}
-      <section
-        id="try-on"
-        className="scroll-mt-16 bg-gradient-to-b from-[#0B1120] to-[#05070B] py-8 lg:py-10 border-y border-[#1E293B]"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <MotionClipReveal>
-            <div className="max-w-2xl mb-5 space-y-1">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#60A5FA]">
-                Style &amp; Chair Studio
-              </p>
-              <h2 className="font-editorial text-3xl sm:text-4xl lg:text-5xl text-white">
-                <SplitTextHeadline text="Pick Your Cut, Meet Your Barber" />
-              </h2>
-              <p className="text-sm text-[#94A3B8]">
-                Explore real cuts, beard styles, and barber specs—then check live chair
-                times with Abdullah Shaikh or Aazad Shaikh in one tap.
-              </p>
-            </div>
-          </MotionClipReveal>
-
-          <StyleAndSalonStudio
-            services={services}
-            staff={staff}
-            settings={settings}
-          />
-        </div>
-      </section>
-
-      {/* 4. LOOKBOOK GALLERY & TEAM (#gallery) */}
+      {/* 3. LOOKBOOK GALLERY & TEAM (#gallery) */}
       <section id="gallery" className="scroll-mt-16 bg-[#05070B] py-8 lg:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div>

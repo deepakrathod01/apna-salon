@@ -340,7 +340,7 @@ export function BookingWizard({
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#60A5FA]">
                 Quick Pick Services
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
                 {services.map((srv) => (
                   <button
                     key={srv.id}
@@ -351,7 +351,7 @@ export function BookingWizard({
                       setSelectedTime("");
                       setStep(3);
                     }}
-                    className={`px-3.5 py-2 text-xs font-medium border transition ${
+                    className={`shrink-0 sm:shrink px-3.5 py-2 text-xs font-medium border transition ${
                       selectedServiceId === srv.id
                         ? "border-[#3B82F6] bg-[#2563EB] text-white"
                         : "border-[#1E293B] bg-[#0F172A] text-[#CBD5E1] hover:border-[#3B82F6] hover:text-white"
@@ -371,7 +371,7 @@ export function BookingWizard({
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#94A3B8]">
                 Or Choose Category
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
               {categories.map((cat) => (
                 <button
                   key={cat.id}
@@ -381,14 +381,14 @@ export function BookingWizard({
                     setSelectedServiceId("");
                     setStep(2);
                   }}
-                  className={`text-left p-5 border transition ${
+                  className={`text-left p-3.5 sm:p-5 border transition ${
                     selectedCategoryId === cat.id
                       ? "border-[#3B82F6] bg-[#1E293B]/60"
                       : "border-[#1E293B] bg-[#0F172A] hover:border-[#3B82F6]"
                   }`}
                 >
-                  <p className="font-editorial text-2xl text-white">{cat.name}</p>
-                  <p className="mt-1.5 text-xs text-[#94A3B8]">{cat.description}</p>
+                  <p className="font-editorial text-lg sm:text-2xl leading-tight text-white">{cat.name}</p>
+                  <p className="mt-1 text-[11px] sm:text-xs text-[#94A3B8] line-clamp-2">{cat.description}</p>
                 </button>
               ))}
             </div>

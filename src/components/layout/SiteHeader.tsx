@@ -170,16 +170,26 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
           </Link>
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((v) => !v)}
-          className="lg:hidden p-2 text-white hover:text-[#60A5FA]"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        {/* Mobile Actions + Toggle */}
+        <div className="flex lg:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={() => handleNavClick("/#book")}
+            className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#2563EB] to-[#3B82F6] text-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em]"
+          >
+            <Calendar className="h-3.5 w-3.5" />
+            <span>Book</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            className="p-2 text-white hover:text-[#60A5FA]"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}

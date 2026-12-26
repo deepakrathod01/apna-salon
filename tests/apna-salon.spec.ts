@@ -83,7 +83,7 @@ test.describe("Apna Salon 3D One-Page Men's Grooming Lounge E2E", () => {
     const bookSection = page.locator("#book");
     await bookSection.getByRole("button", { name: /Haircuts & Fades/i }).click();
     await bookSection.getByRole("button", { name: /^Haircut\b/i }).first().click();
-    await bookSection.getByRole("button", { name: /Aarav Mehta/i }).click();
+    await bookSection.getByRole("button", { name: /Abdullah Shaikh/i }).click();
     await expect(bookSection.getByText(/Next 14 Days/i)).toBeVisible();
     await bookSection.getByRole("button", { name: /View Time Slots/i }).click();
 
@@ -107,7 +107,7 @@ test.describe("Apna Salon 3D One-Page Men's Grooming Lounge E2E", () => {
     const dupRes = await request.post("/api/bookings", {
       data: {
         service_id: "srv-haircut",
-        staff_id: "stf-aarav",
+        staff_id: "stf-abdullah",
         appointment_date: dateStr,
         start_time: "09:30",
         customer_name: "First Guest",

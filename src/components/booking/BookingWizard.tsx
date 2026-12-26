@@ -436,19 +436,29 @@ export function BookingWizard({
                     setSelectedTime("");
                     setStep(4);
                   }}
-                  className={`text-left p-5 border transition ${
+                  className={`text-left p-5 border transition flex items-start gap-4 ${
                     selectedStaffId === member.id
                       ? "border-[#3B82F6] bg-[#1E293B]/60"
                       : "border-[#1E293B] bg-[#0F172A] hover:border-[#3B82F6]"
                   }`}
                 >
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#60A5FA]">
-                    {member.role}
-                  </p>
-                  <p className="mt-1 font-editorial text-2xl text-white">
-                    {member.name}
-                  </p>
-                  <p className="mt-1 text-xs text-[#94A3B8] line-clamp-2">{member.bio}</p>
+                  {member.image_url && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={member.image_url}
+                      alt={member.name}
+                      className="h-16 w-14 shrink-0 object-cover object-top border border-[#1E293B]"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#60A5FA]">
+                      {member.role}
+                    </p>
+                    <p className="mt-0.5 font-editorial text-2xl text-white">
+                      {member.name}
+                    </p>
+                    <p className="mt-1 text-xs text-[#94A3B8] line-clamp-2">{member.bio}</p>
+                  </div>
                 </button>
               ))}
             </div>

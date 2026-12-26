@@ -36,13 +36,14 @@ async function ensureMongoSeeded(db: Db): Promise<void> {
         .countDocuments({ id: "default" }, { limit: 1 });
 
       if (existingSettings > 0) {
-        const [hasLegacySeed, hasLegacyImages] = await Promise.all([
+        const [hasLegacySeed, hasLegacyImages, hasLegacyStaff] = await Promise.all([
           db.collection("services").countDocuments({ id: "srv-precision-cut" }, { limit: 1 }),
           db
             .collection("services")
             .countDocuments({ image_url: { $regex: "^/images/mens-" } }, { limit: 1 }),
+          db.collection("staff").countDocuments({ id: "stf-aarav" }, { limit: 1 }),
         ]);
-        if (hasLegacySeed > 0 || hasLegacyImages > 0) {
+        if (hasLegacySeed > 0 || hasLegacyImages > 0 || hasLegacyStaff > 0) {
           const fresh = createDemoSeedData();
           await db.collection("service_categories").deleteMany({});
           await db.collection("service_categories").insertMany(fresh.categories.map((c) => ({ ...c })));

@@ -367,7 +367,7 @@ export function HairstyleTryOnStudio() {
               fill
               loading="eager"
               sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover opacity-50"
+              className="object-cover object-top opacity-60"
             />
           )}
 
@@ -492,14 +492,14 @@ export function HairstyleTryOnStudio() {
                 key={cut.id}
                 className="border border-emerald-500/35 bg-[#0F172A] overflow-hidden"
               >
-                <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full bg-[#05070B]">
+                <div className="relative aspect-[4/5] sm:aspect-square w-full bg-[#05070B]">
                   <Image
                     src={cut.image}
                     alt={cut.name}
                     fill
                     loading="eager"
                     sizes="(max-width: 768px) 50vw, 25vw"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                   <span className="absolute top-2 left-2 bg-emerald-600 text-white px-2 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">
                     Best Match
@@ -532,14 +532,14 @@ export function HairstyleTryOnStudio() {
                 key={cut.id}
                 className="border border-rose-500/30 bg-[#0F172A] p-4 flex items-center gap-4"
               >
-                <div className="relative h-16 w-20 shrink-0 overflow-hidden bg-[#05070B]">
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden bg-[#05070B]">
                   <Image
                     src={cut.image}
                     alt={cut.name}
                     fill
                     loading="eager"
                     sizes="80px"
-                    className="object-cover opacity-70"
+                    className="object-cover object-top opacity-75"
                   />
                 </div>
                 <div className="space-y-0.5">

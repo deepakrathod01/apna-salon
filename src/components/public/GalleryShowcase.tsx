@@ -85,27 +85,28 @@ export function GalleryShowcase({ images }: { images: GalleryImage[] }) {
         })}
       </div>
 
-      {/* Scroll-Velocity Skew Grid */}
+      {/* Scroll-Velocity Masonry Grid (zero cropping for portrait & landscape) */}
       <motion.div
         style={prefersReducedMotion ? undefined : { skewY }}
-        className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 will-change-transform"
+        className="columns-2 lg:columns-3 gap-3 sm:gap-5 space-y-3 sm:space-y-5 will-change-transform"
       >
         {filtered.map((item, idx) => (
-          <MotionSpringCard key={item.id}>
+          <MotionSpringCard key={item.id} className="break-inside-avoid">
             <motion.button
               type="button"
               layoutId={`gallery-card-${item.id}`}
               onClick={() => setLightboxIdx(idx)}
-              className="group w-full text-left border border-[#1E293B] bg-[#0F172A] overflow-hidden focus:outline-none hover:border-[#3B82F6] transition"
+              className="group w-full text-left border border-[#1E293B] bg-[#0F172A] overflow-hidden focus:outline-none hover:border-[#3B82F6] transition block"
             >
-              <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#0B1120]">
+              <div className="relative w-full overflow-hidden bg-[#0B1120]">
                 <Image
                   src={item.image_url}
                   alt={item.title}
-                  fill
+                  width={1280}
+                  height={960}
                   loading="eager"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
+                  className="w-full h-auto block transition duration-500 group-hover:scale-[1.03]"
                 />
               </div>
               <div className="p-2.5 sm:p-4 space-y-0.5 sm:space-y-1">

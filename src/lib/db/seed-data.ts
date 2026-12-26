@@ -24,7 +24,7 @@ export interface LocalDatabase {
 }
 
 const DEFAULT_SCHEDULE: WeeklySchedule = {
-  monday: { open: "09:00", close: "23:00", is_closed: false },
+  monday: { open: "09:00", close: "17:00", is_closed: false },
   tuesday: { open: "09:00", close: "23:00", is_closed: false },
   wednesday: { open: "09:00", close: "23:00", is_closed: false },
   thursday: { open: "09:00", close: "23:00", is_closed: false },

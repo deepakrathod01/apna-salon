@@ -44,7 +44,7 @@ async function ensureMongoSeeded(db: Db): Promise<void> {
           db.collection("staff").countDocuments({ id: "stf-aarav" }, { limit: 1 }),
           db
             .collection("business_settings")
-            .countDocuments({ id: "default", "weekly_hours.monday.close": { $ne: "23:00" } }, { limit: 1 }),
+            .countDocuments({ id: "default", "weekly_hours.monday.close": { $ne: "17:00" } }, { limit: 1 }),
           db
             .collection("business_settings")
             .countDocuments({ id: "default", phone: { $ne: "+91 73174 64158 / +91 63886 19657" } }, { limit: 1 }),

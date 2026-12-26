@@ -225,12 +225,18 @@ export default async function HomePage() {
                   </span>
                   <span
                     className={`font-medium ${
-                      slot.is_closed ? "text-rose-400" : "text-emerald-300"
+                      slot.is_closed
+                        ? "text-rose-400"
+                        : slot.close <= "17:00"
+                        ? "text-amber-300"
+                        : "text-emerald-300"
                     }`}
                   >
                     {slot.is_closed
                       ? "Closed"
-                      : `${formatTime12h(slot.open)} – ${formatTime12h(slot.close)}`}
+                      : `${formatTime12h(slot.open)} – ${formatTime12h(slot.close)}${
+                          slot.close <= "17:00" ? " (Half Day)" : ""
+                        }`}
                   </span>
                 </div>
               ))}

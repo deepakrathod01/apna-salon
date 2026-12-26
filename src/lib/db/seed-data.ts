@@ -24,13 +24,13 @@ export interface LocalDatabase {
 }
 
 const DEFAULT_SCHEDULE: WeeklySchedule = {
-  monday: { open: "09:30", close: "21:00", is_closed: false },
-  tuesday: { open: "09:30", close: "21:00", is_closed: false },
-  wednesday: { open: "09:30", close: "21:00", is_closed: false },
-  thursday: { open: "09:30", close: "21:00", is_closed: false },
-  friday: { open: "09:30", close: "21:30", is_closed: false },
-  saturday: { open: "09:00", close: "21:30", is_closed: false },
-  sunday: { open: "09:30", close: "20:30", is_closed: false },
+  monday: { open: "09:00", close: "23:00", is_closed: false },
+  tuesday: { open: "09:00", close: "23:00", is_closed: false },
+  wednesday: { open: "09:00", close: "23:00", is_closed: false },
+  thursday: { open: "09:00", close: "23:00", is_closed: false },
+  friday: { open: "09:00", close: "23:00", is_closed: false },
+  saturday: { open: "09:00", close: "23:00", is_closed: false },
+  sunday: { open: "09:00", close: "23:00", is_closed: false },
 };
 
 export function createDemoSeedData(): LocalDatabase {

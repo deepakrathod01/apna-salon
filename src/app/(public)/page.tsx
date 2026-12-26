@@ -22,6 +22,7 @@ import { GalleryShowcase } from "@/components/public/GalleryShowcase";
 import { BookingWizard } from "@/components/booking/BookingWizard";
 import { ContactForm } from "@/components/public/ContactForm";
 import { DAY_LABELS } from "@/config/salon.config";
+import { formatTime12h } from "@/lib/booking/slots";
 
 export const dynamic = "force-dynamic";
 
@@ -257,7 +258,9 @@ export default async function HomePage() {
                       slot.is_closed ? "text-rose-400" : "text-emerald-300"
                     }`}
                   >
-                    {slot.is_closed ? "Closed" : `${slot.open} – ${slot.close}`}
+                    {slot.is_closed
+                      ? "Closed"
+                      : `${formatTime12h(slot.open)} – ${formatTime12h(slot.close)}`}
                   </span>
                 </div>
               ))}

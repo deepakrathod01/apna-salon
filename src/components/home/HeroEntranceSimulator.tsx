@@ -97,7 +97,7 @@ export function HeroEntranceSimulator({
           </div>
           <div className="lg:col-span-6 relative aspect-[16/10] border border-[#1E293B] overflow-hidden">
             <Image
-              src="/images/mens-lounge-hero.jpg"
+              src="/images/01-hero-lounge.jpg"
               alt="Apna Salon Men's Grooming Lounge"
               fill
               priority
@@ -126,7 +126,7 @@ export function HeroEntranceSimulator({
           className="absolute inset-0"
         >
           <Image
-            src="/images/mens-lounge-hero.jpg"
+            src="/images/01-hero-lounge.jpg"
             alt="Inside Apna Salon Men's Grooming Lounge"
             fill
             priority
@@ -258,7 +258,7 @@ export function HeroEntranceSimulator({
           className="absolute inset-0 will-change-transform"
         >
           <Image
-            src="/images/mens-lounge-hero.jpg"
+            src="/images/01-hero-lounge.jpg"
             alt="Inside Apna Salon Men's Grooming Lounge"
             fill
             priority

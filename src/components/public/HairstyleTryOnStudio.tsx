@@ -39,14 +39,14 @@ const FACE_RECOMMENDATIONS: Record<
       {
         id: "textured-crop",
         name: "Textured Crop Skin Fade",
-        image: "/images/mens-haircut-classic.jpg",
+        image: "/images/56-face-oval.jpg",
         spec: "Mid Skin Fade · Textured Top",
         reason: "Highlights balanced cheekbones without adding excess height.",
       },
       {
         id: "side-part",
         name: "Executive Side Part Taper",
-        image: "/images/mens-styling-studio.jpg",
+        image: "/images/13-cut-executive-sidepart.jpg",
         spec: "#1.5 Taper · Clean Part",
         reason: "Frames a natural jawline with timeless proportion.",
       },
@@ -55,7 +55,7 @@ const FACE_RECOMMENDATIONS: Record<
       {
         id: "heavy-fringe",
         name: "Heavy Forward Fringe",
-        image: "/images/mens-grooming-care.jpg",
+        image: "/images/12-cut-french-crop.jpg",
         spec: "Blunt Full Bangs",
         reason: "Covers your forehead and makes an oval face appear rounder.",
       },
@@ -67,14 +67,14 @@ const FACE_RECOMMENDATIONS: Record<
       {
         id: "razor-fade",
         name: "High Skin Fade & Short Crop",
-        image: "/images/mens-haircut-classic.jpg",
+        image: "/images/56-face-oval.jpg",
         spec: "0 Skin Fade · Crisp Line-Up",
         reason: "Sharpens your angular jaw and keeps sides ultra-clean.",
       },
       {
         id: "beard-sculpt",
         name: "Short Taper + Boxed Beard",
-        image: "/images/mens-beard-portrait.jpg",
+        image: "/images/57-face-square.jpg",
         spec: "Scissor Taper · #2 Beard",
         reason: "Refines a strong chin without adding boxy bulk.",
       },
@@ -83,7 +83,7 @@ const FACE_RECOMMENDATIONS: Record<
       {
         id: "center-part",
         name: "Flat Center-Parted Length",
-        image: "/images/mens-shave-ritual.jpg",
+        image: "/images/11-fade-low-taper.jpg",
         spec: "Equal-Length Sides",
         reason: "Widens the jawline further and softens natural definition.",
       },
@@ -95,14 +95,14 @@ const FACE_RECOMMENDATIONS: Record<
       {
         id: "pompadour",
         name: "Sharp Volume & Tight Fade",
-        image: "/images/mens-styling-studio.jpg",
+        image: "/images/13-cut-executive-sidepart.jpg",
         spec: "0.5 High Fade · Lifted Front",
         reason: "Adds vertical structure to visually lengthen rounder cheeks.",
       },
       {
         id: "beard-angle",
         name: "Angular Fade + Sculpted Beard",
-        image: "/images/mens-beard-portrait.jpg",
+        image: "/images/57-face-square.jpg",
         spec: "Tight Sides · Tapered Chin",
         reason: "Creates a sharper jawline silhouette.",
       },
@@ -111,7 +111,7 @@ const FACE_RECOMMENDATIONS: Record<
       {
         id: "buzz-round",
         name: "Uniform Round Buzz Cut",
-        image: "/images/mens-grooming-care.jpg",
+        image: "/images/12-cut-french-crop.jpg",
         spec: "All-Over #2 Guard",
         reason: "Mirrors roundness without adding angles or height.",
       },
@@ -123,14 +123,14 @@ const FACE_RECOMMENDATIONS: Record<
       {
         id: "textured-fringe",
         name: "Textured Crop & Taper",
-        image: "/images/mens-haircut-classic.jpg",
+        image: "/images/56-face-oval.jpg",
         spec: "#1.5 Taper · Textured Top",
         reason: "Adds width at the forehead to balance prominent cheekbones.",
       },
       {
         id: "classic-beard",
         name: "Classic Cut + Full Beard",
-        image: "/images/mens-beard-portrait.jpg",
+        image: "/images/57-face-square.jpg",
         spec: "Scissor Cut · Full Jawline",
         reason: "Strengthens a narrower chin for balanced symmetry.",
       },
@@ -139,7 +139,7 @@ const FACE_RECOMMENDATIONS: Record<
       {
         id: "ultra-tight-sides",
         name: "High & Tight Zero Sides",
-        image: "/images/mens-shave-ritual.jpg",
+        image: "/images/11-fade-low-taper.jpg",
         spec: "High 0 Fade · Short Top",
         reason: "Can over-emphasize cheekbone width relative to the forehead.",
       },
@@ -151,14 +151,14 @@ const FACE_RECOMMENDATIONS: Record<
       {
         id: "scissor-taper",
         name: "Scissor Taper & Natural Texture",
-        image: "/images/mens-styling-studio.jpg",
+        image: "/images/13-cut-executive-sidepart.jpg",
         spec: "Scissor Sides · Medium Top",
         reason: "Balances forehead width with natural movement.",
       },
       {
         id: "stubble-combo",
         name: "Clean Cut + Defined Beard",
-        image: "/images/mens-beard-portrait.jpg",
+        image: "/images/57-face-square.jpg",
         spec: "#2 Taper · Boxed Beard",
         reason: "Adds fullness around the lower jaw.",
       },
@@ -167,7 +167,7 @@ const FACE_RECOMMENDATIONS: Record<
       {
         id: "slick-high",
         name: "Ultra-Slicked High Undercut",
-        image: "/images/mens-haircut-classic.jpg",
+        image: "/images/56-face-oval.jpg",
         spec: "Slicked Back · Shaved Sides",
         reason: "Draws attention to a wider forehead and narrows the chin.",
       },
@@ -362,7 +362,7 @@ export function HairstyleTryOnStudio() {
             />
           ) : (
             <Image
-              src="/images/mens-styling-studio.jpg"
+              src="/images/56-face-oval.jpg"
               alt="Upload or capture selfie for face-cut detection"
               fill
               loading="eager"

@@ -48,7 +48,7 @@ export default async function AboutPage() {
             <div className="lg:col-span-6">
               <div className="relative aspect-[4/3] border border-[#1E293B] overflow-hidden">
                 <Image
-                  src="/images/mens-lounge-hero.jpg"
+                  src="/images/55-team-duo.jpg"
                   alt="Apna Salon men's grooming lounge"
                   fill
                   loading="eager"

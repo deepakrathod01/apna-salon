@@ -83,7 +83,7 @@ export function buildBeautySalonJsonLd(
     description:
       "Premium men's hair salon and grooming lounge in Nallasopara, Vasai-Virar offering precision skin fades, haircuts, beard sculpting, hot-towel shaves, and men's facials.",
     url: baseUrl,
-    image: `${baseUrl}/images/mens-lounge-hero.jpg`,
+    image: `${baseUrl}/images/01-hero-lounge.jpg`,
     telephone: settings.phone,
     email: settings.email,
     priceRange: "₹250 - ₹5500",

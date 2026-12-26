@@ -1,0 +1,96 @@
+# APNA SALON — 61 BATCH AI IMAGE PROMPTS
+# Style: Midnight obsidian (#05070B), dark slate navy, subtle cobalt blue (#3B82F6) rim light, brushed steel, photorealistic editorial photography, 50mm f/1.8, crisp hair & skin texture, no text, no watermark.
+# Format: FILENAME | ASPECT_RATIO | SECTION | PROMPT
+
+# ==============================================================================
+# 1. HERO & SALON INTERIOR (8 IMAGES)
+# ==============================================================================
+01-hero-lounge.jpg | 16:10 | Hero | Ultra-luxury modern Indian men's grooming salon interior at dusk, dark obsidian walls, sleek black leather barber chairs, backlit arched mirrors with subtle cool cobalt-blue rim lighting, brushed steel counters, moody architectural photography, photorealistic, 50mm lens, no text, no watermark
+02-entrance-doorway.jpg | 16:10 | Hero Entrance | Point-of-view walking into a luxury men's barbershop through dark tinted glass and matte black steel doors, warm interior glow contrasting with subtle blue LED floor strips, polished concrete floor, editorial interior shot, photorealistic, no text, no watermark
+03-station-closeup.jpg | 16:10 | Gallery Interior | Minimalist dark-slate barber station with matte black clippers, Japanese steel shears, straight razor, and amber glass bottles neatly aligned on black marble, moody studio lighting, subtle cobalt blue rim light, photorealistic, no text
+04-hygiene-uv-bay.jpg | 16:10 | Gallery Interior | Clean modern barbershop hygiene counter with glowing UV sterilizer cabinet, sealed fresh razor blade packs, crisp black towels, surgical stainless steel trays, sharp focus, dark obsidian studio, photorealistic, no text
+05-waiting-lounge.jpg | 16:10 | Gallery Interior | Upscale men's salon waiting area with charcoal leather sofa, dark walnut coffee table, espresso cups, dark slate wall paneling, calm luxury ambiance, photorealistic editorial interior, no text
+06-mirrors-lighting.jpg | 16:10 | Gallery Interior | Row of three tall minimalist frameless mirrors in a dark men's grooming studio, soft indirect cobalt-blue and warm tungsten backlighting, empty black leather barber chairs, photorealistic, no text
+07-product-shelf.jpg | 16:10 | Gallery Interior | Dark oak backlit display shelf holding matte black hair clay jars, beard oil dropper bottles, and grooming serums, luxury men's salon aesthetic, moody lighting, photorealistic, no text
+08-salon-facade.jpg | 16:10 | Contact / Exterior | Sleek minimalist dark facade of a premium men's salon on an urban Indian street at twilight, warm glass interior visible, modern architectural photography, photorealistic, no text
+
+# ==============================================================================
+# 2. HAIRCUTS & FADES (12 IMAGES)
+# ==============================================================================
+09-service-haircut.jpg | 16:10 | Service: Haircut (120) | Young Indian man in a luxury dark salon chair getting a precision scissor-over-comb haircut by a barber in a black apron, clean mirror reflection, moody blue-black background, photorealistic editorial, no text
+10-fade-mid-skin.jpg | 4:5 | Gallery Haircuts | Close-up side profile of an Indian man with a razor-sharp mid skin fade and textured matte top, crisp jawline, dark studio background with subtle cobalt rim light, 85mm portrait, photorealistic, no text
+11-fade-low-taper.jpg | 4:5 | Gallery Haircuts | Clean low taper fade on thick dark hair with natural textured volume on top, Indian male model, editorial men's hair portrait, soft directional lighting, dark background, photorealistic, no text
+12-cut-french-crop.jpg | 4:5 | Gallery Haircuts | Stylish Indian man with a textured French crop and sharp front fringe, matte clay finish, dark navy studio backdrop, 85mm portrait, crisp hair texture, photorealistic, no text
+13-cut-executive-sidepart.jpg | 4:5 | Gallery Haircuts | Sharp classic side-part haircut with neat tapered sides on a well-groomed Indian professional wearing a crisp dark shirt, dark studio lighting, photorealistic, no text
+14-cut-curly-drop-fade.jpg | 4:5 | Gallery Haircuts | Indian man with defined natural curls on top paired with a clean drop fade on the sides, moody barbershop lighting, crisp hair detail, dark slate background, photorealistic, no text
+15-cut-modern-pompadour.jpg | 4:5 | Gallery Haircuts | Voluminous modern pompadour with high skin fade, clean temple line-up on an Indian man, dramatic studio lighting against dark slate background, photorealistic, no text
+16-cut-buzz-lineup.jpg | 4:5 | Gallery Haircuts | Ultra-clean uniform buzz cut with razor-sharp forehead and temple line-up on an Indian man, confident expression, dark editorial portrait, subtle blue rim light, photorealistic, no text
+17-craft-foil-shaver.jpg | 16:10 | Gallery Haircuts | Close-up of a barber using a matte black foil shaver to blend a zero skin fade on the side of an Indian client's head, shallow depth of field, dark salon background, photorealistic, no text
+18-craft-shears-texture.jpg | 16:10 | Gallery Haircuts | Barber's hands using professional silver texturizing shears on damp dark hair, water mist catching subtle blue rim light, dark obsidian background, photorealistic, no text
+19-craft-blowdry-clay.jpg | 16:10 | Gallery Haircuts | Barber blow-drying and shaping an Indian client's hair with a round brush and matte clay in front of a softly lit mirror, luxury dark barbershop, photorealistic, no text
+20-craft-neck-taper.jpg | 4:5 | Gallery Haircuts | Rear three-quarter angle showing a seamless neck taper and crisp squared neckline finish on dark hair, Indian client, dark studio background, photorealistic, no text
+
+# ==============================================================================
+# 3. BEARD, SHAVE & GROOMING (8 IMAGES)
+# ==============================================================================
+21-service-beard.jpg | 16:10 | Service: Beard (70) | Barber sculpting a full dark beard with precision trimmer and comb on an Indian man, sharp cheek line, moody luxury salon lighting, dark background, photorealistic, no text
+22-service-haircut-beard.jpg | 16:10 | Service: Haircut + Beard (170) | Well-groomed Indian man with a fresh skin fade and matching sculpted beard looking in a luxury dark salon mirror, crisp editorial shot, photorealistic, no text
+23-beard-hot-towel.jpg | 16:10 | Gallery Styling | Indian client leaning back in a black leather barber chair with a steaming white hot towel wrapped around his beard, subtle steam mist, relaxing dark spa lighting, photorealistic, no text
+24-beard-straight-razor.jpg | 16:10 | Gallery Styling | Close-up of a barber's hands holding a gleaming steel straight razor detailing a sharp beard cheek line with rich lather on an Indian man, shallow depth of field, photorealistic, no text
+25-beard-oil-ritual.jpg | 16:10 | Gallery Styling | Barber applying golden cedarwood beard oil from a glass dropper onto an Indian client's freshly shaped beard, warm key light, dark navy background, photorealistic, no text
+26-beard-boxed-portrait.jpg | 4:5 | Gallery Styling | Portrait of an Indian man with a thick, sharply contoured boxed beard and clean mustache trim, dark navy studio background, subtle cobalt rim light, photorealistic, no text
+27-beard-stubble-fade.jpg | 4:5 | Gallery Styling | Clean 3-day designer stubble faded smoothly into the sideburns with a crisp razor neckline on an Indian man, close-up male grooming portrait, dark studio, photorealistic, no text
+28-beard-aftershave-mist.jpg | 16:10 | Gallery Styling | Fine cooling aftershave mist sprayed after a fresh shave on an Indian client, dramatic backlighting against dark obsidian studio walls, photorealistic, no text
+
+# ==============================================================================
+# 4. HAIR WASH, HEAD MASSAGE & HAIR SPA (8 IMAGES)
+# ==============================================================================
+29-service-hair-wash.jpg | 16:10 | Service: Hair Wash (50) | Indian man reclining comfortably at a sleek black ceramic salon backwash station, barber gently rinsing hair with warm water, calm dark spa lighting, photorealistic, no text
+30-service-wash-haircut.jpg | 16:10 | Service: Hair Wash + Haircut (150) | Freshly washed towel-dried dark hair on an Indian man ready for a precision cut in a luxury black leather barber chair, dark minimalist salon interior, photorealistic, no text
+31-service-head-massage.jpg | 16:10 | Service: Head Massage (150) | Barber performing a relaxing pressure-point head and temple oil massage on an Indian man with eyes closed, dim calming blue-tinted ambiance, photorealistic, no text
+32-service-hair-spa.jpg | 16:10 | Service: Hair Spa (699) | Indian man receiving a luxury hair spa treatment with a modern hair steamer misting gently over nourished hair, serene dark spa corner, photorealistic, no text
+33-spa-scalp-detox.jpg | 16:10 | Gallery Spa | Close-up of a cooling charcoal menthol scalp treatment being massaged into dark hair at a black ceramic wash station, clean studio lighting, photorealistic, no text
+34-spa-keratin-shine.jpg | 16:10 | Gallery Spa | Glossy healthy dark men's hair on an Indian model after a deep-conditioning hair spa mask, smooth shine under soft studio light, dark background, photorealistic, no text
+35-spa-neck-shoulder.jpg | 16:10 | Gallery Spa | Barber massaging an Indian client's neck and shoulders after a haircut, calm upscale dark grooming lounge setting, photorealistic, no text
+36-spa-towel-relax.jpg | 16:10 | Gallery Spa | Indian man relaxing in a reclined barber chair with a warm black towel wrap around his neck and shoulders, soft moody lighting, photorealistic, no text
+
+# ==============================================================================
+# 5. HAIR COLOUR & HAIR + BEARD COLOUR (6 IMAGES)
+# ==============================================================================
+37-service-hair-colour.jpg | 16:10 | Service: Hair Colour (250) | Barber carefully applying rich natural-black hair colour with a sleek tint brush on an Indian client in a dark modern salon, clean studio shot, photorealistic, no text
+38-service-hair-beard-colour.jpg | 16:10 | Service: Hair + Beard Colour (350) | Indian man with freshly coloured jet-black hair and matching full beard, natural finish with zero harsh stain lines, dark editorial portrait, photorealistic, no text
+39-colour-grey-blending.jpg | 4:5 | Gallery Colouring | Distinguished Indian man in his late 30s with natural-looking subtle salt-and-pepper grey blending in dark hair and beard, soft studio lighting, dark background, photorealistic, no text
+40-colour-espresso-tone.jpg | 4:5 | Gallery Colouring | Stylish Indian man with subtle dark espresso-brown dimensional hair colour and clean taper fade, dark obsidian background, photorealistic, no text
+41-colour-beard-tint.jpg | 16:10 | Gallery Colouring | Close-up of a small precision tint brush blending natural dark colour into an Indian client's beard, sharp focus, dark studio lighting, photorealistic, no text
+42-colour-glossy-finish.jpg | 4:5 | Gallery Colouring | Side-angle portrait of an Indian man showing healthy, shiny, evenly coloured dark hair after wash and blow-dry, dark studio backdrop, photorealistic, no text
+
+# ==============================================================================
+# 6. MEN'S FACIALS, DE-TAN & HYDRA FACIAL (8 IMAGES)
+# ==============================================================================
+43-service-hydra-facial.jpg | 16:10 | Service: Hydra Facial (899) | Indian man lying back in a dark luxury skincare room receiving a modern Hydra Facial with a glowing blue-tip aqua-peel wand on his cheek, clean clinical-luxury aesthetic, photorealistic, no text
+44-service-facial.jpg | 16:10 | Service: Facial (799) | Aesthetician performing a relaxing lymphatic facial massage on an Indian man's face with soothing cream, dim serene dark spa lighting, photorealistic, no text
+45-service-detan.jpg | 16:10 | Service: De-Tan (350) | Close-up of an Indian man with a smooth cooling vitamin-C de-tan mask applied evenly on face and neck, relaxing dark spa vibe, photorealistic, no text
+46-skin-charcoal-mask.jpg | 16:10 | Gallery Skin | Indian man wearing a matte black activated charcoal detox mask in a dark luxury grooming suite, clean editorial shot, photorealistic, no text
+47-skin-facial-steam.jpg | 16:10 | Gallery Skin | Fine warm facial mist steamer directed gently toward an Indian man's face before pore cleansing, moody dark-blue spa lighting, photorealistic, no text
+48-skin-glow-after.jpg | 4:5 | Gallery Skin | Close-up portrait of an Indian man with fresh, hydrated, even-toned glowing skin after a hydra facial, soft studio lighting, dark navy background, photorealistic, no text
+49-skin-undereye-pads.jpg | 16:10 | Gallery Skin | Indian man relaxing in a facial chair with dark cooling hydrogel under-eye patches during a grooming facial session, dim luxury spa, photorealistic, no text
+50-skin-led-therapy.jpg | 16:10 | Gallery Skin | Indian man relaxing under a sleek blue LED facial therapy light panel in a quiet dark luxury treatment room, photorealistic, no text
+
+# ==============================================================================
+# 7. MASTER BARBERS / TEAM PORTRAITS (5 IMAGES)
+# ==============================================================================
+51-team-master-barber-1.jpg | 4:5 | Team | Confident Indian master barber in his early 30s wearing a tailored black canvas barber apron over a dark tee, holding steel shears, dark studio backdrop, subtle cobalt rim light, photorealistic, no text
+52-team-fade-specialist.jpg | 4:5 | Team | Stylish Indian barber in his late 20s with a crisp skin fade and neat beard, standing beside a black leather barber chair, subtle blue rim light, photorealistic, no text
+53-team-skin-therapist.jpg | 4:5 | Team | Calm professional Indian male grooming and skin specialist in a sleek black tunic inside a dimly lit facial treatment room, photorealistic, no text
+54-team-beard-specialist.jpg | 4:5 | Team | Experienced Indian barber in black apron holding a classic straight razor folded neatly, warm key light, dark studio background, photorealistic, no text
+55-team-duo.jpg | 16:10 | Team / About | Two well-groomed Indian barbers standing side by side in a dark luxury salon interior, confident welcoming expressions, editorial portrait, photorealistic, no text
+
+# ==============================================================================
+# 8. FACE-CUT STYLE GUIDE CARDS (6 IMAGES)
+# ==============================================================================
+56-face-oval.jpg | 4:3 | Face Analyzer: Oval | Front-facing portrait of an Indian man with a balanced oval face shape and a textured quiff with mid taper fade, clean dark studio background, photorealistic, no text
+57-face-square.jpg | 4:3 | Face Analyzer: Square | Front-facing portrait of an Indian man with a strong square jawline, clean buzz fade and sharp boxed beard, dark studio background, photorealistic, no text
+58-face-round.jpg | 4:3 | Face Analyzer: Round | Front-facing portrait of an Indian man with a rounder face shape, high-volume pompadour with tight skin fade sides to elongate the face, dark studio background, photorealistic, no text
+59-face-diamond.jpg | 4:3 | Face Analyzer: Diamond | Front-facing portrait of an Indian man with high cheekbones and narrow chin, textured fringe crop with soft side taper, dark studio background, photorealistic, no text
+60-face-heart.jpg | 4:3 | Face Analyzer: Heart | Front-facing portrait of an Indian man with a wider forehead and tapered chin, medium scissor-cut side sweep and light stubble, dark studio background, photorealistic, no text
+61-face-oblong.jpg | 4:3 | Face Analyzer: Oblong | Front-facing portrait of an Indian man with a longer face shape, balanced medium-length side-part with fuller sides, dark studio background, photorealistic, no text

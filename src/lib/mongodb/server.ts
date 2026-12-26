@@ -36,15 +36,22 @@ async function ensureMongoSeeded(db: Db): Promise<void> {
         .countDocuments({ id: "default" }, { limit: 1 });
 
       if (existingSettings > 0) {
-        const hasLegacySeed = await db
-          .collection("services")
-          .countDocuments({ id: "srv-precision-cut" }, { limit: 1 });
-        if (hasLegacySeed > 0) {
+        const [hasLegacySeed, hasLegacyImages] = await Promise.all([
+          db.collection("services").countDocuments({ id: "srv-precision-cut" }, { limit: 1 }),
+          db
+            .collection("services")
+            .countDocuments({ image_url: { $regex: "^/images/mens-" } }, { limit: 1 }),
+        ]);
+        if (hasLegacySeed > 0 || hasLegacyImages > 0) {
           const fresh = createDemoSeedData();
+          await db.collection("service_categories").deleteMany({});
+          await db.collection("service_categories").insertMany(fresh.categories.map((c) => ({ ...c })));
           await db.collection("services").deleteMany({});
           await db.collection("services").insertMany(fresh.services.map((s) => ({ ...s })));
           await db.collection("staff").deleteMany({});
           await db.collection("staff").insertMany(fresh.staff.map((m) => ({ ...m })));
+          await db.collection("gallery_images").deleteMany({});
+          await db.collection("gallery_images").insertMany(fresh.gallery.map((g) => ({ ...g })));
           await db
             .collection("business_settings")
             .updateOne({ id: "default" }, { $set: { ...fresh.settings } }, { upsert: true });

@@ -47,7 +47,7 @@ async function ensureMongoSeeded(db: Db): Promise<void> {
             .countDocuments({ id: "default", "weekly_hours.monday.close": { $ne: "23:00" } }, { limit: 1 }),
           db
             .collection("business_settings")
-            .countDocuments({ id: "default", whatsapp_number: { $ne: "917317464158" } }, { limit: 1 }),
+            .countDocuments({ id: "default", phone: { $ne: "+91 73174 64158 / +91 63886 19657" } }, { limit: 1 }),
         ]);
         if (hasLegacySeed > 0 || hasLegacyImages > 0 || hasLegacyStaff > 0 || hasLegacyHours > 0 || hasLegacyPhone > 0) {
           const fresh = createDemoSeedData();

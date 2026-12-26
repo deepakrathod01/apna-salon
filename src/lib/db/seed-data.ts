@@ -54,7 +54,7 @@ export function createDemoSeedData(): LocalDatabase {
       city: "Vasai-Virar",
       state: "Maharashtra",
       postal_code: "401209",
-      phone: "+91 73174 64158",
+      phone: "+91 73174 64158 / +91 63886 19657",
       whatsapp_number: "917317464158",
       email: "hello@apnasalon.in",
       google_maps_embed_url: "",

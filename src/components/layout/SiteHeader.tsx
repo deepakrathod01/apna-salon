@@ -155,11 +155,11 @@ export function SiteHeader({ settings }: SiteHeaderProps) {
         {/* Desktop Actions */}
         <div className="hidden lg:flex items-center gap-4">
           <a
-            href={`tel:${settings.phone.replace(/\s+/g, "")}`}
+            href={`tel:${settings.phone.split("/")[0].replace(/\s+/g, "")}`}
             className="inline-flex items-center gap-2 text-xs font-medium text-[#94A3B8] hover:text-white transition"
           >
             <Phone className="h-3.5 w-3.5 text-[#3B82F6]" />
-            <span>{settings.phone}</span>
+            <span>{settings.phone.split("/")[0].trim()}</span>
           </a>
           <Link
             href="/#book"

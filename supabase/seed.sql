@@ -25,7 +25,7 @@ INSERT INTO business_settings (
   'Vasai-Virar',
   'Maharashtra',
   '401209',
-  '+91 73174 64158',
+  '+91 73174 64158 / +91 63886 19657',
   '917317464158',
   'hello@apnasalon.in',
   '',

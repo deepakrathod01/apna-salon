@@ -66,6 +66,17 @@ export function BookingWizard({
   const [slotNotice, setSlotNotice] = useState<string | null>(null);
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [selectedTime, setSelectedTime] = useState<string>("");
+  const [calendarDays, setCalendarDays] = useState<
+    Array<{
+      date: string;
+      dayShort: string;
+      dayNum: string;
+      bookable: boolean;
+      availableCount: number;
+      status: "available" | "limited" | "closed" | "full";
+      reason?: string;
+    }>
+  >([]);
 
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
@@ -157,6 +168,27 @@ export function BookingWizard({
     };
   }, [selectedDate, selectedServiceId, selectedStaffId]);
 
+  useEffect(() => {
+    let cancelled = false;
+    const svcId = selectedServiceId || services[0]?.id || "";
+    if (!svcId) return;
+    fetch(
+      `/api/availability?mode=calendar&days=14&serviceId=${encodeURIComponent(
+        svcId
+      )}&staffId=${encodeURIComponent(selectedStaffId)}`
+    )
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled && Array.isArray(data.days)) {
+          setCalendarDays(data.days);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedServiceId, selectedStaffId, services]);
+
   const handleConfirmBooking = async () => {
     setSubmitting(true);
     setError(null);
@@ -241,10 +273,51 @@ export function BookingWizard({
       >
         {step === 1 && (
           <div className="space-y-6">
-            <h2 className="font-editorial text-3xl text-white">
-              1. Select a Service Category
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="space-y-2">
+              <h2 className="font-editorial text-3xl text-white">
+                1. What Would You Like Today?
+              </h2>
+              <p className="text-xs text-[#94A3B8]">
+                Quick-pick a service below or browse by category.
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#60A5FA]">
+                Quick Pick Services
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {services.map((srv) => (
+                  <button
+                    key={srv.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategoryId(srv.category_id);
+                      setSelectedServiceId(srv.id);
+                      setSelectedTime("");
+                      setStep(3);
+                    }}
+                    className={`px-3.5 py-2 text-xs font-medium border transition ${
+                      selectedServiceId === srv.id
+                        ? "border-[#3B82F6] bg-[#2563EB] text-white"
+                        : "border-[#1E293B] bg-[#0F172A] text-[#CBD5E1] hover:border-[#3B82F6] hover:text-white"
+                    }`}
+                  >
+                    {srv.name}{" "}
+                    <span className="text-[#60A5FA] font-semibold ml-1">
+                      {settings.currency_symbol}
+                      {srv.price}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2 pt-2 border-t border-[#1E293B]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#94A3B8]">
+                Or Choose Category
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {categories.map((cat) => (
                 <button
                   key={cat.id}
@@ -264,6 +337,7 @@ export function BookingWizard({
                   <p className="mt-1.5 text-xs text-[#94A3B8]">{cat.description}</p>
                 </button>
               ))}
+            </div>
             </div>
           </div>
         )}
@@ -397,12 +471,78 @@ export function BookingWizard({
             </div>
 
             <div className="bg-[#0F172A] border border-[#1E293B] p-6 space-y-6">
+              {calendarDays.length > 0 && (
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#94A3B8]">
+                      Next 14 Days — Free vs Busy / Closed
+                    </p>
+                    <div className="flex items-center gap-3 text-[10px] text-[#94A3B8]">
+                      <span className="inline-flex items-center gap-1">
+                        <span className="h-2 w-2 rounded-full bg-emerald-400" /> Free
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <span className="h-2 w-2 rounded-full bg-amber-400" /> Limited
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <span className="h-2 w-2 rounded-full bg-rose-400" /> Closed / Full
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex gap-2 overflow-x-auto pb-1">
+                    {calendarDays.map((day) => {
+                      const isSelected = selectedDate === day.date;
+                      const isUnavailable = day.status === "closed" || day.status === "full";
+                      return (
+                        <button
+                          key={day.date}
+                          type="button"
+                          disabled={isUnavailable}
+                          onClick={() => {
+                            setSelectedDate(day.date);
+                            setSelectedTime("");
+                            setStep(5);
+                          }}
+                          className={`shrink-0 min-w-[76px] p-2.5 border text-left transition ${
+                            isUnavailable
+                              ? "border-[#1E293B]/60 bg-[#05070B]/40 opacity-60 cursor-not-allowed"
+                              : isSelected
+                              ? "border-[#3B82F6] bg-[#2563EB]/25"
+                              : "border-[#1E293B] bg-[#05070B] hover:border-[#3B82F6]"
+                          }`}
+                        >
+                          <p className="text-[10px] uppercase tracking-wider text-[#94A3B8]">
+                            {day.dayShort}
+                          </p>
+                          <p className="text-xs font-semibold text-white">{day.dayNum}</p>
+                          <p
+                            className={`mt-1 text-[10px] font-semibold ${
+                              day.status === "available"
+                                ? "text-emerald-400"
+                                : day.status === "limited"
+                                ? "text-amber-400"
+                                : "text-rose-400"
+                            }`}
+                          >
+                            {day.status === "closed"
+                              ? "Closed"
+                              : day.status === "full"
+                              ? "Full"
+                              : `${day.availableCount} free`}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
               <div>
                 <label
                   htmlFor="booking-date"
                   className="block text-xs font-semibold uppercase tracking-[0.16em] text-[#94A3B8] mb-2"
                 >
-                  Preferred Date
+                  Or Pick Any Date
                 </label>
                 <div className="flex flex-wrap items-center gap-4">
                   <input
@@ -520,7 +660,7 @@ export function BookingWizard({
                 </div>
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#94A3B8] mb-1.5">
-                    Phone Number *
+                    WhatsApp / Phone Number *
                   </label>
                   <input
                     type="tel"

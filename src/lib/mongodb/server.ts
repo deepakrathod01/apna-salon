@@ -20,7 +20,10 @@ async function getMongoClient(): Promise<MongoClient> {
       maxPoolSize: 10,
       serverSelectionTimeoutMS: 8000,
     });
-    globalForMongo.__apnaSalonMongoClientPromise = client.connect();
+    globalForMongo.__apnaSalonMongoClientPromise = client.connect().catch((err) => {
+      globalForMongo.__apnaSalonMongoClientPromise = undefined;
+      throw err;
+    });
   }
   return globalForMongo.__apnaSalonMongoClientPromise;
 }

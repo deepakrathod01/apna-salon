@@ -28,7 +28,7 @@ export const dynamic = "force-dynamic";
 export const metadata = buildPageMetadata({
   title: "Apna Salon Nallasopara | Best Men's Hair Salon & Grooming in Vasai-Virar",
   description:
-    "Best men's hair salon in Nallasopara, Vasai-Virar. Book precision skin fades, haircuts from ₹350, beard sculpting, hot-towel shaves, and charcoal facials online.",
+    "Best men's hair salon in Nallasopara, Vasai-Virar. Book precision skin fades, haircuts from ₹120, beard ₹70, hair spa, and hydra facials online.",
   path: "/",
 });
 
@@ -234,16 +234,25 @@ export default async function HomePage() {
             </div>
 
             <div className="border border-[#1E293B] bg-[#0F172A] p-5 space-y-2 text-xs transition hover:border-[#3B82F6]/60">
-              <div className="flex items-center gap-2 text-[#60A5FA] font-semibold uppercase tracking-wider mb-1.5">
-                <Clock className="h-3.5 w-3.5" />
-                <span>Hours</span>
+              <div className="flex items-center justify-between mb-1.5">
+                <div className="flex items-center gap-2 text-[#60A5FA] font-semibold uppercase tracking-wider">
+                  <Clock className="h-3.5 w-3.5" />
+                  <span>Shop Open Time Table</span>
+                </div>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+                  Live Schedule
+                </span>
               </div>
               {Object.entries(settings.weekly_hours).map(([day, slot]) => (
-                <div key={day} className="flex justify-between border-b border-[#1E293B] pb-1">
+                <div key={day} className="flex justify-between items-center border-b border-[#1E293B] pb-1.5">
                   <span className="text-[#94A3B8]">
                     {DAY_LABELS[day as keyof typeof DAY_LABELS]}
                   </span>
-                  <span className="text-white">
+                  <span
+                    className={`font-medium ${
+                      slot.is_closed ? "text-rose-400" : "text-emerald-300"
+                    }`}
+                  >
                     {slot.is_closed ? "Closed" : `${slot.open} – ${slot.close}`}
                   </span>
                 </div>

@@ -47,8 +47,8 @@ test.describe("Apna Salon 3D One-Page Men's Grooming Lounge E2E", () => {
 
     // Service search filter check on the single page
     const searchInput = page.getByPlaceholder(/search haircuts/i);
-    await searchInput.fill("Fade");
-    await expect(page.getByText("Skin Fade / Taper & Line-Up").first()).toBeVisible();
+    await searchInput.fill("Hydra");
+    await expect(page.getByText("Hydra Facial").first()).toBeVisible();
 
     // Mobile viewport check: tap-to-enter, mobile menu, and zero horizontal overflow
     await page.setViewportSize({ width: 390, height: 844 });
@@ -82,8 +82,9 @@ test.describe("Apna Salon 3D One-Page Men's Grooming Lounge E2E", () => {
     await page.goto("/#book");
     const bookSection = page.locator("#book");
     await bookSection.getByRole("button", { name: /Haircuts & Fades/i }).click();
-    await bookSection.getByRole("button", { name: /Signature Haircut & Wash/i }).click();
+    await bookSection.getByRole("button", { name: /^Haircut\b/i }).first().click();
     await bookSection.getByRole("button", { name: /Aarav Mehta/i }).click();
+    await expect(bookSection.getByText(/Next 14 Days/i)).toBeVisible();
     await bookSection.getByRole("button", { name: /View Time Slots/i }).click();
 
     const firstSlot = bookSection
@@ -105,7 +106,7 @@ test.describe("Apna Salon 3D One-Page Men's Grooming Lounge E2E", () => {
 
     const dupRes = await request.post("/api/bookings", {
       data: {
-        service_id: "srv-precision-cut",
+        service_id: "srv-haircut",
         staff_id: "stf-aarav",
         appointment_date: dateStr,
         start_time: "09:30",
@@ -116,7 +117,7 @@ test.describe("Apna Salon 3D One-Page Men's Grooming Lounge E2E", () => {
     if (dupRes.status() === 201) {
       const conflictRes = await request.post("/api/bookings", {
         data: {
-          service_id: "srv-precision-cut",
+          service_id: "srv-haircut",
           staff_id: "stf-aarav",
           appointment_date: dateStr,
           start_time: "09:30",
@@ -149,7 +150,11 @@ test.describe("Apna Salon 3D One-Page Men's Grooming Lounge E2E", () => {
     await expect(page.getByText("Vikram Rathore").first()).toBeVisible();
 
     await page.getByRole("button", { name: "Services" }).click();
-    await expect(page.getByText("Signature Haircut & Wash")).toBeVisible();
+    await expect(page.getByText("Hydra Facial")).toBeVisible();
+
+    await page.getByRole("button", { name: "Customers" }).click();
+    await expect(page.getByText(/Month-End WhatsApp Reminder/i)).toBeVisible();
+    await expect(page.getByText("Vikram Rathore").first()).toBeVisible();
 
     await page.getByRole("button", { name: "Reports" }).click();
     await expect(page.getByText(/Export Appointments CSV/i)).toBeVisible();

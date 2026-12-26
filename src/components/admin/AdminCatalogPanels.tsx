@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, Trash2, Edit3, Check, RotateCcw } from "lucide-react";
+import { Plus, Trash2, Edit3, Check, RotateCcw, MessageCircle, Copy, Download } from "lucide-react";
 import {
   BusinessSettings,
   Customer,
@@ -525,6 +525,12 @@ export function AdminStaffPanel({
 // ============================================================================
 // CUSTOMERS PANEL
 // ============================================================================
+function formatWhatsAppDigits(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length === 10) return `91${digits}`;
+  return digits;
+}
+
 export function AdminCustomersPanel({
   customers,
   currencySymbol,
@@ -535,6 +541,15 @@ export function AdminCustomersPanel({
   currencySymbol: string;
 }) {
   const [search, setSearch] = useState("");
+  const [reminderTemplate, setReminderTemplate] = useState(
+    "Hi {name}, it's month-end! Let's get a new transformation with Fade Furious at Apna Salon. Book your next cut now!"
+  );
+  const [copiedNumbers, setCopiedNumbers] = useState(false);
+
+  const now = new Date();
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  const isMonthEndWindow = now.getDate() >= daysInMonth - 4;
+
   const filtered = customers.filter((c) => {
     if (!search.trim()) return true;
     const q = search.toLowerCase();
@@ -545,22 +560,103 @@ export function AdminCustomersPanel({
     );
   });
 
+  const buildPersonalizedMessage = (name: string) =>
+    reminderTemplate.replace(/\{name\}/gi, name.split(" ")[0] || name);
+
+  const handleCopyAllNumbers = async () => {
+    const numbers = filtered.map((c) => formatWhatsAppDigits(c.phone)).join(", ");
+    if (!numbers) return;
+    await navigator.clipboard.writeText(numbers);
+    setCopiedNumbers(true);
+    setTimeout(() => setCopiedNumbers(false), 2500);
+  };
+
+  const handleExportWhatsAppCsv = () => {
+    const header = "Name,WhatsApp Number,Last Visit,Reminder Message";
+    const rows = filtered.map((c) => {
+      const msg = buildPersonalizedMessage(c.full_name).replace(/"/g, '""');
+      const name = c.full_name.replace(/"/g, '""');
+      return `"${name}","${c.phone}","${c.last_visit || ""}","${msg}"`;
+    });
+    const csv = [header, ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `apna-salon-whatsapp-reminders-${now.toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-4">
+      <div className="bg-[#0F172A] border border-[#1E293B] rounded-md p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div className="flex items-center gap-2">
+              <MessageCircle className="h-4 w-4 text-emerald-400" />
+              <h3 className="text-sm font-semibold text-white">
+                Month-End WhatsApp Reminder
+              </h3>
+              {isMonthEndWindow && (
+                <span className="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded">
+                  Month-End Active
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-[#94A3B8] mt-0.5">
+              Send your monthly Fade Furious transformation reminder to every client on WhatsApp.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyAllNumbers}
+              disabled={filtered.length === 0}
+              className="inline-flex items-center gap-1.5 border border-[#1E293B] bg-[#05070B] hover:border-[#3B82F6] text-xs text-white px-3 py-1.5 rounded-md disabled:opacity-50"
+            >
+              <Copy className="h-3.5 w-3.5 text-[#60A5FA]" />
+              <span>{copiedNumbers ? "Copied Numbers!" : "Copy All Numbers"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleExportWhatsAppCsv}
+              disabled={filtered.length === 0}
+              className="inline-flex items-center gap-1.5 bg-[#2563EB] hover:bg-[#3B82F6] text-xs text-white px-3 py-1.5 rounded-md disabled:opacity-50"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Export WhatsApp CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] mb-1">
+            WhatsApp Message Template (use {"{name}"} for client name)
+          </label>
+          <textarea
+            rows={2}
+            value={reminderTemplate}
+            onChange={(e) => setReminderTemplate(e.target.value)}
+            className="w-full border border-[#1E293B] bg-[#05070B] text-white rounded-md px-3 py-2 text-xs focus:border-[#3B82F6] focus:outline-none"
+          />
+        </div>
+      </div>
+
       <div className="bg-[#0F172A] border border-[#1E293B] rounded-md p-3 flex items-center justify-between">
         <input
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search customers by name, phone, email..."
+          placeholder="Search clients by name, WhatsApp no, email..."
           className="border border-[#1E293B] bg-[#05070B] text-white rounded-md px-3 py-1.5 text-xs w-full max-w-xs"
         />
-        <span className="text-xs text-[#94A3B8]">{filtered.length} guests</span>
+        <span className="text-xs text-[#94A3B8]">{filtered.length} clients</span>
       </div>
 
       {filtered.length === 0 ? (
         <div className="bg-[#0F172A] border border-[#1E293B] rounded-md p-10 text-center text-xs text-[#94A3B8]">
-          No customer records yet. Customer profiles are created automatically when
+          No client records yet. Client Name &amp; WhatsApp numbers are saved automatically when
           appointments are booked.
         </div>
       ) : (
@@ -568,28 +664,42 @@ export function AdminCustomersPanel({
           <table className="w-full text-left text-xs">
             <thead className="bg-[#05070B] border-b border-[#1E293B] text-[#94A3B8] uppercase">
               <tr>
-                <th className="px-4 py-3">Guest Name</th>
-                <th className="px-4 py-3">Phone</th>
-                <th className="px-4 py-3">Email</th>
-                <th className="px-4 py-3">Appointments</th>
+                <th className="px-4 py-3">Client Name</th>
+                <th className="px-4 py-3">WhatsApp No</th>
+                <th className="px-4 py-3">Visits</th>
                 <th className="px-4 py-3">Total Spend</th>
                 <th className="px-4 py-3">Last Visit</th>
+                <th className="px-4 py-3 text-right">Month-End Reminder</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#1E293B]">
-              {filtered.map((c) => (
-                <tr key={c.id} className="hover:bg-[#1E293B]/40">
-                  <td className="px-4 py-3 font-medium text-white">{c.full_name}</td>
-                  <td className="px-4 py-3 text-[#CBD5E1]">{c.phone}</td>
-                  <td className="px-4 py-3 text-[#94A3B8]">{c.email || "—"}</td>
-                  <td className="px-4 py-3 text-white">{c.total_appointments}</td>
-                  <td className="px-4 py-3 font-medium text-[#60A5FA]">
-                    {currencySymbol}
-                    {c.total_spent.toLocaleString("en-IN")}
-                  </td>
-                  <td className="px-4 py-3 text-[#94A3B8]">{c.last_visit || "—"}</td>
-                </tr>
-              ))}
+              {filtered.map((c) => {
+                const waDigits = formatWhatsAppDigits(c.phone);
+                const msg = encodeURIComponent(buildPersonalizedMessage(c.full_name));
+                return (
+                  <tr key={c.id} className="hover:bg-[#1E293B]/40">
+                    <td className="px-4 py-3 font-medium text-white">{c.full_name}</td>
+                    <td className="px-4 py-3 text-[#CBD5E1] font-mono">{c.phone}</td>
+                    <td className="px-4 py-3 text-white">{c.total_appointments}</td>
+                    <td className="px-4 py-3 font-medium text-[#60A5FA]">
+                      {currencySymbol}
+                      {c.total_spent.toLocaleString("en-IN")}
+                    </td>
+                    <td className="px-4 py-3 text-[#94A3B8]">{c.last_visit || "—"}</td>
+                    <td className="px-4 py-3 text-right">
+                      <a
+                        href={`https://wa.me/${waDigits}?text=${msg}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded text-[11px] font-semibold transition"
+                      >
+                        <MessageCircle className="h-3 w-3" />
+                        <span>Send WhatsApp</span>
+                      </a>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

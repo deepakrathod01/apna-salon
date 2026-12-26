@@ -89,9 +89,17 @@ async function ensureMongoSeeded(db: Db): Promise<void> {
 
 export async function getMongoDb(): Promise<Db | null> {
   if (!isMongoConfigured()) return null;
-  const client = await getMongoClient();
-  const dbName = process.env.MONGODB_DB_NAME?.trim() || "apna_salon";
-  const db = client.db(dbName);
-  await ensureMongoSeeded(db);
-  return db;
+  try {
+    const client = await getMongoClient();
+    const dbName = process.env.MONGODB_DB_NAME?.trim() || "apna_salon";
+    const db = client.db(dbName);
+    await ensureMongoSeeded(db);
+    return db;
+  } catch (err) {
+    console.error(
+      "[MongoDB] Connection failed (verify Atlas Network Access 0.0.0.0/0 and cluster is active). Falling back to local store:",
+      err instanceof Error ? err.message : err
+    );
+    return null;
+  }
 }
